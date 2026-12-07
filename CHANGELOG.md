@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- ESLint enforces the shared Tailwind styling standard (`eslint/standards/tailwind.mjs`, synced from dv-docs): no template literal with expressions in `className`, and no size, spacing, radius or colour literal in an arbitrary value. The violations already in the template are frozen in `eslint-suppressions.json`; after fixing one, run `eslint --prune-suppressions`.
+
 ## [0.1.0] - 2026-05-07
 
 ### Added

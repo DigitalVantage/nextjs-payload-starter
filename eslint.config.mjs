@@ -2,6 +2,8 @@ import nextCoreWebVitals from 'eslint-config-next/core-web-vitals'
 import nextTypescript from 'eslint-config-next/typescript'
 import reactHooks from 'eslint-plugin-react-hooks'
 
+import tailwindStandards from './eslint/standards/tailwind.mjs'
+
 const eslintConfig = [
   ...nextCoreWebVitals,
   ...nextTypescript,
@@ -33,6 +35,7 @@ const eslintConfig = [
   {
     ignores: ['.next/', 'node_modules/', 'src/payload-types.ts', 'src/payload-generated-schema.ts'],
   },
+  tailwindStandards.configs.recommended,
 ]
 
 export default eslintConfig

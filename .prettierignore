@@ -21,3 +21,7 @@ public/robots.txt
 .claude/rules/standards/
 .github/instructions/standards-*
 .github/copilot-instructions.md
+eslint/standards/
+
+# Written by ESLint (--suppress-rule, --prune-suppressions); its format is ESLint's.
+eslint-suppressions.json
