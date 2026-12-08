@@ -2,7 +2,7 @@
 applyTo: "**/*.tsx,**/*.css,**/*.scss"
 ---
 
-<!-- Generated from dv-docs/standards/tailwind/styling.md @ ae35f54. Edit it there; changes made here are overwritten. -->
+<!-- Generated from dv-docs/standards/tailwind/styling.md @ d8888ab. Edit it there; changes made here are overwritten. -->
 
 # Styling (Tailwind)
 
@@ -22,3 +22,21 @@ applyTo: "**/*.tsx,**/*.css,**/*.scss"
 - **At most two styling mechanisms in one component.**
 - **Accessibility is part of styling:** visible focus states, sufficient contrast, no information
   carried by colour alone, motion that respects `prefers-reduced-motion`.
+
+## What the linter enforces
+
+Repositories that wire `eslint/standards/tailwind.mjs` check only part of this standard, and only in
+JS and TS files. Passing lint does not mean the code follows the standard; review covers the rest.
+
+- `dv-tailwind/no-classname-template`: a `className` written as a template literal with
+  expressions. A static template, or a template outside `className`, passes.
+- `dv-tailwind/no-literal-values`: an arbitrary value in a class string (any string or template,
+  including `cn()` and `cva` arguments) that is
+  - a number with a unit after `text-`, the padding, margin, `gap` and `space-` prefixes, or
+    `rounded`: `text-[14px]`, `p-[13px]`, `rounded-[6px]`;
+  - a colour after any prefix: `bg-[#3b82f6]`, `text-[rgb(0_0_0)]`.
+
+Not checked: other prefixes (`leading`, `tracking`, `w`, `h`, `size`, positioning, `border`,
+`shadow`), values built with `calc()` or `clamp()`, inline `style` objects, and CSS or SCSS files.
+
+Frozen violations and `eslint-suppressions.json`: see the engineering standard.
